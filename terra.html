@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>SIÊU PHẨM TERRA - CHIẾN THẮNG</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #0a0a0a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+            color: #DAA520;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        canvas {
+            border: 2px solid #8B4513;
+            box-shadow: 0 0 50px rgba(218, 165, 32, 0.2);
+            border-radius: 50%;
+        }
+        .info {
+            margin-top: 20px;
+            text-align: center;
+        }
+        h1 { letter-spacing: 10px; margin-bottom: 5px; }
+        p { color: white; font-style: italic; opacity: 0.8; }
+    </style>
+</head>
+<body>
+
+    <h1>TERRA</h1>
+    <canvas id="terraCanvas" width="500" height="500"></canvas>
+    
+    <div class="info">
+        <p>"Vững như thạch - Bản lĩnh tiên phong"</p>
+        <small style="color: #555;">Hệ thống đã sẵn sàng diện kiến</small>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('terraCanvas');
+        const ctx = canvas.getContext('2d');
+        let angle = 0;
+
+        function draw() {
+            // Tạo hiệu ứng mờ dần để tạo đuôi ánh sáng
+            ctx.fillStyle = 'rgba(10, 10, 10, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            
+            // Thuật toán vẽ lõi Terra đơn giản nhưng rực rỡ
+            for (let i = 0; i < 8; i++) {
+                const currentAngle = angle + (i * Math.PI / 4);
+                const x = centerX + Math.cos(currentAngle) * 150;
+                const y = centerY + Math.sin(currentAngle * 2) * 100;
+
+                ctx.beginPath();
+                ctx.arc(x, y, 5, 0, Math.PI * 2);
+                ctx.fillStyle = i % 2 === 0 ? "#DAA520" : "#8B4513";
+                ctx.fill();
+                
+                // Vẽ tia sáng kết nối
+                ctx.strokeStyle = "rgba(255, 215, 0, 0.1)";
+                ctx.moveTo(centerX, centerY);
+                ctx.lineTo(x, y);
+                ctx.stroke();
+            }
+
+            angle += 0.02;
+            requestAnimationFrame(draw);
+        }
+
+        draw();
+    </script>
+</body>
+</html>
